@@ -1,0 +1,27 @@
+:root {
+  --pink: #ECCAC6;
+  --orange: #EA6E41;
+  --brown: #69512E;
+  --green: #034630;
+}
+
+head{
+    color: var(--pink);
+    font-family: fantasy;
+}
+
+body {
+  background-color: var(--green);
+  color: var(--pink);
+  font-family: fantasy;
+}
+
+h1{
+    color: var(--orange);
+}
+
+a{
+    color: var(--brown);
+}
+
+/*# sourceMappingURL=style.css.map */
