@@ -11,6 +11,7 @@ head {
 }
 
 body {
+  margin-left: 10%;
   background-color: var(--green);
   color: var(--pink);
   font-family: fantasy;
@@ -22,6 +23,41 @@ h1 {
 
 a {
   color: var(--brown);
+}
+
+p {
+  margin-bottom: 25px;
+}
+
+input {
+  background-color: var(--pink);
+  width: 75%;
+  height: 40px;
+  border-radius: 17px;
+  border-color: var(--brown);
+  font-family: fantasy;
+  color: var(--orange);
+  font-size: 15px;
+  text-indent: 10px;
+}
+
+button {
+  margin-left: 10px;
+  background-color: var(--pink);
+  width: 10%;
+  height: 40px;
+  border-radius: 17px;
+  border-color: var(--brown);
+  font-family: fantasy;
+  font-size: 15px;
+  color: var(--orange);
+}
+
+div {
+  border-radius: 17px;
+  width: 86%;
+  height: 600px;
+  background-color: var(--pink);
 }
 
 /*# sourceMappingURL=style.css.map */
