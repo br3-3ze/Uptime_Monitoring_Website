@@ -41,7 +41,35 @@ input {
   text-indent: 10px;
 }
 
-button {
+#leftButton {
+  position: absolute;
+  right: 425px;
+  bottom: 885px;
+  background-color: var(--pink);
+  width: 10%;
+  height: 40px;
+  border-radius: 17px;
+  border-color: var(--brown);
+  font-family: fantasy;
+  font-size: 15px;
+  color: var(--orange);
+}
+
+#rightButton {
+  position: absolute;
+  right: 225px;
+  bottom: 885px;
+  background-color: var(--pink);
+  width: 10%;
+  height: 40px;
+  border-radius: 17px;
+  border-color: var(--brown);
+  font-family: fantasy;
+  font-size: 15px;
+  color: var(--orange);
+}
+
+#checkWeb {
   margin-left: 10px;
   background-color: var(--pink);
   width: 10%;

@@ -14,6 +14,10 @@ def create_app():
     and renders their html templates to the right route. 
     """
     app= Flask(__name__)
+    Scss(app)
+
+    app.config["SQLALCHEMY_DATABASE_URI"]= "sqlite:///monitor.db"
+    
 
     @app.route('/')
     def index():
