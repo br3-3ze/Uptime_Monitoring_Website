@@ -5,14 +5,19 @@
         <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
     <body>
         <h1>Website Monitoring</h1>
-        <button id="leftButton">▶ Check Status Now</button>
-        <button id="rightButton">🔄 Reload</button>
-        <p>Stay connected. Know when your website goes down.</p>
-        <input type="text" value="Google.com">
-        <button id="checkWeb">Check Website</button><br><br>
+        <form method="POST">
+            <button id="leftButton">▶ Check Status Now</button>
+            <button id="rightButton">🔄 Reload</button>
+
+            <p>Stay connected. Know when your website goes down.</p>
+
+            <input type="text" name="websiteUrl" value="Google.com">
+            <button id="checkWeb" name="checkWeb" value="checkButton">Check Website</button><br><br>
+        </form>
         <div>
-            ***Placeholder for graphical information***
+            <p>***Placeholder for graphical information***</p>
+            <p>test was a success, information does display once the check button is pressed</p>
+            <p> {{ website }}</p>
         </div><br><br>
-        <a href="/about">This is just a placeholder for testing</a>
     </body>
 </html>

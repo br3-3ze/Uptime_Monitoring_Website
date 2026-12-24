@@ -2,11 +2,9 @@
 This main file will change im just trying to figure things
 out to making a good uptime monitoring system
 """
-import os
 import requests
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, request
 from flask_scss import Scss
-from flask_sqlalchemy import SQLAlchemy
 
 def create_app():
     """
@@ -16,17 +14,16 @@ def create_app():
     app= Flask(__name__)
     Scss(app)
 
-    app.config["SQLALCHEMY_DATABASE_URI"]= "sqlite:///monitor.db"
-    
+    @app.route('/', methods=["POST", "GET"])
+    def home():
+        if request.method== "POST":
+            button_pressed= request.form.get("checkWeb")
 
-    @app.route('/')
-    def index():
+            if button_pressed== "checkButton":
+                website_url= request.form.get("websiteUrl")
+                return render_template("index.html", website=website_url)
+
         return render_template("index.html")
-
-    @app.route('/about')
-    def test():
-        return render_template("aboutMe.html")
-
     return app
 
 

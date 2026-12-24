@@ -27,6 +27,7 @@ a {
 
 p {
   margin-bottom: 25px;
+  color: var(--green);
 }
 
 input {
