@@ -21,24 +21,37 @@ def create_app():
 
             if button_pressed== "checkButton":
                 website_url= request.form.get("websiteUrl")
-                return render_template("index.html", website=website_url)
+                website_operability= str(website_status(website_url))
+                return render_template("index.html", website=website_operability)
 
         return render_template("index.html")
     return app
 
 
-def google_status():
+def website_status(website):
     """
-    This is a function that checks the status of google.
-    It uses request to find the status code of google,
-    and prints out whether google is currently running
+    This is a function that checks the status of website
+    It uses request to find the status code of website,
+    and returns the websites operability
     """
-    url= requests.get("https://google.com", timeout=5)
+    https= "https://"
+    http= "http://"
 
-    if str(url) == "<Response [200]>":
-        print("Google is currently running")
-    else:
-        print("Google is not currently running")
+    if website.startswith((https, http)) is False:
+        website= "https://"+website
+
+    try:
+        url= requests.get(str(website), timeout=5)
+        url.raise_for_status() 
+        return url      #Have to change later
+    except requests.exceptions.ConnectionError:
+        return "Could not connect: The website does not exist or DNS failed."
+    except requests.exceptions.Timeout:
+        return "The request timed out."
+    except requests.exceptions.HTTPError as e:
+        return f"HTTP error occurred: {e}"
+    except requests.exceptions.RequestException as e:
+        return f"An unexpected error occurred: {e}"
 
 
 def main():
@@ -46,6 +59,7 @@ def main():
     Main calls the create_app function and then runs,
     that same created application. 
     """
+
     app= create_app()
     app.run(debug= True)
 
