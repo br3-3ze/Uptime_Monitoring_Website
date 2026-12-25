@@ -11,12 +11,13 @@
 
             <p>Stay connected. Know when your website goes down.</p>
 
-            <input type="text" name="websiteUrl" value="Google.com">
+            <input type="text" name="websiteUrl" value= {{ name }} placeholder="https://google.com">
             <button id="checkWeb" name="checkWeb" value="checkButton">Check Website</button><br><br>
         </form>
         <div>
             <p>***Placeholder for graphical information***</p>
             <p>test was a success, information does display once the check button is pressed</p>
+            <p>{{ name }}</p>
             <p> {{ website }}</p>
         </div><br><br>
     </body>
