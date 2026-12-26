@@ -21,13 +21,35 @@ h1 {
     color: var(--orange);
 }
 
+h2{
+    color: var(--orange);
+    font-size: 25px;
+}
+
 a {
     color: var(--brown);
 }
 
 p{
     margin-bottom: 25px;
-    color: var(--green);
+    color: var(--green); 
+}
+
+#stayConnected{
+    margin-bottom: 25px;
+    color: var(--pink); 
+    font-size: 19px;
+}
+
+.infoText {
+    color: var(--orange);
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.websiteInfo{
+    color: var(--pink);
+    font-size: 19px;
 }
 
 input {
@@ -84,11 +106,17 @@ input {
     color: var(--orange);
 }
 
-div {
+#graphSection {
     border-radius: 17px;
     width: 86%;
     height: 600px;
     background-color: var(--pink);
+}
+
+#infoSection {
+    color: var(--green);
+    width: 86%;
+    height: 600px;
 }
 
 /*# sourceMappingURL=style.css.map */

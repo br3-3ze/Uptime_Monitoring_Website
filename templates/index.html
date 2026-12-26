@@ -9,16 +9,23 @@
             <button id="leftButton">▶ Check Status Now</button>
             <button id="rightButton">🔄 Reload</button>
 
-            <p>Stay connected. Know when your website goes down.</p>
+            <p id="stayConnected">Stay connected. Know when your website goes down.</p>
 
-            <input type="text" name="websiteUrl" value= {{ name }} placeholder="https://google.com">
+            <input type="text" name="websiteUrl" placeholder="https://google.com" value={{ name }}>
             <button id="checkWeb" name="checkWeb" value="checkButton">Check Website</button><br><br>
         </form>
-        <div>
+
+        <div id="graphSection">
             <p>***Placeholder for graphical information***</p>
-            <p>test was a success, information does display once the check button is pressed</p>
-            <p>{{ name }}</p>
-            <p> {{ website }}</p>
-        </div><br><br>
+        </div><br>
+
+        <div id="infoSection">
+            <h2>{{ name }}</h2><br>
+            <span class="infoText">HTTP/HTTPS status check: </span>
+            <span class="websiteInfo"> {{status}}, {{ website }}</span><br><br>
+
+            <span class="websiteInfo">Get the milliseconds (ms) for a page to load</span><br><br>
+            <span class="websiteInfo">Do some more research regarding the info section and calculations</span>
+        </div>
     </body>
 </html>

@@ -22,7 +22,18 @@ def create_app():
             if button_pressed== "checkButton":
                 website_url= request.form.get("websiteUrl")
                 website_operability, name= website_status(website_url)
-                return render_template("index.html", website=website_operability, name= name)
+
+                if str(website_operability)== "<Response [200]>":
+                    status= "True"
+                else:
+                    status= "False"
+
+                return render_template(
+                    "index.html",
+                    website=website_operability,
+                    name= name,
+                    status= status,
+                )
 
         return render_template("index.html")
     return app
@@ -43,16 +54,16 @@ def website_status(website):
 
     try:
         url= requests.get(str(website), timeout=5)
-        url.raise_for_status() 
+        url.raise_for_status()
         return url, original_website     #Have to change later for more sophistication
     except requests.exceptions.ConnectionError:
-        return "Could not connect: The website does not exist or DNS failed.", original_website  
+        return "Could not connect: The website does not exist or DNS failed.", original_website
     except requests.exceptions.Timeout:
-        return "The request timed out.", original_website  
+        return "The request timed out.", original_website
     except requests.exceptions.HTTPError as e:
-        return f"HTTP error occurred: {e}", original_website  
+        return f"HTTP error occurred: {e}", original_website
     except requests.exceptions.RequestException as e:
-        return f"An unexpected error occurred: {e}", original_website  
+        return f"An unexpected error occurred: {e}", original_website
 
 
 def main():
